@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박정현 — Art Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f8f7f4;
+      --grey-light: #e8e6e1;
+      --grey-mid: #9a9690;
+      --grey-dark: #3a3834;
+      --accent: #c8b89a;
+      --line: rgba(0,0,0,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .name-block h1 {
+      font-size: 52px;
+      font-weight: 300;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .name-block h1 .en {
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-top: 6px;
+    }
+
+    .title-badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 16px;
+      border: 1px solid var(--black);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .contact-block {
+      text-align: right;
+      font-size: 13px;
+      color: var(--grey-dark);
+      line-height: 2;
+    }
+
+    .contact-block a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .contact-block a:hover {
+      border-bottom-color: var(--black);
+    }
+
+    /* ─── SECTION ─── */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 40px;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+    }
+
+    .exp-period {
+      font-size: 12px;
+      color: var(--grey-mid);
+      padding-top: 3px;
+      line-height: 1.8;
+    }
+
+    .exp-period .current {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 2px 8px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .exp-role {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 16px;
+    }
+
+    .exp-projects {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .project-client {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--grey-mid);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .project-divider {
+      height: 1px;
+      background: var(--grey-light);
+      margin: 4px 0;
+    }
+
+    /* ─── EDUCATION ─── */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+    }
+
+    .edu-period {
+      font-size: 12px;
+      color: var(--grey-mid);
+      padding-top: 3px;
+    }
+
+    .edu-school {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .edu-detail {
+      font-size: 13px;
+      color: var(--grey-mid);
+    }
+
+    /* ─── SKILLS GRID ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .skill-group {
+      padding: 24px 0;
+    }
+
+    .skill-group + .skill-group {
+      border-left: none;
+    }
+
+    .skill-group-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 12px;
+      color: var(--grey-dark);
+      padding: 4px 10px;
+      border: 1px solid var(--grey-light);
+    }
+
+    .skill-tag.highlight {
+      border-color: var(--black);
+      color: var(--black);
+    }
+
+    /* ─── AWARD ─── */
+    .award-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+    }
+
+    .award-period {
+      font-size: 12px;
+      color: var(--grey-mid);
+      padding-top: 3px;
+    }
+
+    .award-name {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .award-detail {
+      font-size: 13px;
+      color: var(--grey-mid);
+      margin-top: 4px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .footer-name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+
+    footer .footer-year {
+      font-size: 11px;
+      color: var(--grey-mid);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .container { padding: 0 24px; }
+
+      header { padding: 60px 0 40px; }
+
+      .header-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .name-block h1 { font-size: 36px; }
+
+      .contact-block { text-align: left; }
+
+      .exp-item,
+      .edu-item,
+      .award-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ─── PRINT ─── */
+    @media print {
+      body { font-size: 12px; }
+      header { padding: 40px 0 30px; }
+      section { padding: 30px 0; }
+      .name-block h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="name-block">
+        <h1>박정현<span class="en">Jeonghyun Park</span></h1>
+        <span class="title-badge">Art Director</span>
+      </div>
+      <div class="contact-block">
+        <a href="https://eddie-park.com" target="_blank">eddie-park.com</a><br />
+        <a href="tel:01051184965">010 · 5118 · 4965</a><br />
+        <a href="mailto:callmeeddiepark@gmail.com">callmeeddiepark@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Experience</p>
+    <div class="exp-list">
+
+      <!-- Current role -->
+      <div class="exp-item">
+        <div class="exp-period">
+          2025 . 09 —<br />Present
+          <span class="current">Current</span>
+        </div>
+        <div class="exp-content">
+          <p class="exp-role">Art Director</p>
+          <div class="exp-projects">
+
+            <div class="project">
+              <span class="project-client">Kumho Tire × Netflix</span>
+              <span class="project-title">안전가이드</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">Hyundai</span>
+              <span class="project-title">IONIQ 6N — 주행 성능 테스트</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- LG role -->
+      <div class="exp-item">
+        <div class="exp-period">
+          2021 . 07 —<br />2025 . 05
+        </div>
+        <div class="exp-content">
+          <p class="exp-role">Art Director</p>
+          <div class="exp-projects">
+
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">RAC Fairy Tale</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">DUALCOOL — The Interview</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">XBOOM × SEFO</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">2024 Brand Campaign — Get More Care</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">Summer RAC — Who Enjoys Waiting?</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">XBOOM × BEGE</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">2023 Brand Campaign — Get More Love</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">RAC Mosquito Away TVC</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">Life's Good Campaign — Kris Fade</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">XBOOM XL7S Campaign</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">InstaView Ramadan Campaign</span>
+            </div>
+            <div class="project-divider"></div>
+            <div class="project">
+              <span class="project-client">LG</span>
+              <span class="project-title">2022 Brand Campaign TVC — Get More Love</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Intern -->
+      <div class="exp-item">
+        <div class="exp-period">
+          2019 . 07 —<br />2019 . 10
+        </div>
+        <div class="exp-content">
+          <p class="exp-role">Intern &nbsp;·&nbsp; Korea</p>
+          <div class="exp-projects">
+            <div class="project">
+              <span class="project-client">AXA × SOCAR</span>
+              <span class="project-title">안갈란다 안탈란다</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div class="edu-list">
+
+      <div class="edu-item">
+        <div class="edu-period">2020 . 09 — 2021 . 05</div>
+        <div>
+          <p class="edu-school">Fashion Institute of Technology</p>
+          <p class="edu-detail">New York, NY &nbsp;·&nbsp; BFA in Advertising &amp; Digital Design</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-period">2016 . 09 — 2017 . 05</div>
+        <div>
+          <p class="edu-school">Fashion Institute of Technology</p>
+          <p class="edu-detail">New York, NY &nbsp;·&nbsp; BFA in Advertising &amp; Digital Design</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-period">2014 . 09 — 2016 . 05</div>
+        <div>
+          <p class="edu-school">Fashion Institute of Technology</p>
+          <p class="edu-detail">New York, NY &nbsp;·&nbsp; AAS in Communication Design</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-period">2011 . 09 — 2014 . 05</div>
+        <div>
+          <p class="edu-school">Holy Family High School</p>
+          <p class="edu-detail">Broomfield, CO</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <p class="section-label">Recognition</p>
+    <div class="award-item">
+      <div class="award-period">2021 . 04</div>
+      <div>
+        <p class="award-name">Creative Conscience</p>
+        <p class="award-detail">London, England &nbsp;·&nbsp; Shortlist</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills &amp; Tools</p>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <p class="skill-group-label">Design &amp; Motion</p>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Photoshop</span>
+          <span class="skill-tag highlight">After Effects</span>
+          <span class="skill-tag highlight">Premiere Pro</span>
+          <span class="skill-tag highlight">Illustration</span>
+          <span class="skill-tag">XD</span>
+          <span class="skill-tag">InDesign</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">Productivity</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Keynote</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Word</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">+ More</p>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Tattoo</span>
+          <span class="skill-tag highlight">DJ</span>
+          <span class="skill-tag">English · 8yr</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">박정현 · Jeonghyun Park</span>
+    <span class="footer-year">© 2025</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
